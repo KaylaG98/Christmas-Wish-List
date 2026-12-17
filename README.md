@@ -1,3 +1,3 @@
 # Family Christmas Wishlists
 
-Static page hosted on Vercel. Data is stored by the Google Apps Script in google-apps-script-Code.gs.txt.
+Open https://kaylag98.github.io/Christmas-Wish-List/ to use the family wishlist.
