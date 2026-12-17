@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Christmas Wishlists</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+SC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegant vintage Christmas card, quiet and lovely, fast to use.
+   IDEA: a printed Christmas card; each person's list is a page of it.
+   PICTURE: a hand-tied red ribbon bow over script "Christmas", like the card examples.
+   COLOUR and TYPE: cream paper, pine green, deep ribbon red; Pinyon Script, Cormorant SC caps, Cormorant Garamond.
+   LAYOUT: card header, name tabs, then one column: categories, then specific wishes. */
+:root{color-scheme:light dark;--bg:light-dark(#ece6d6,#1c241a);--paper:light-dark(#f6f1e4,#252f22);--ink:light-dark(#2b3324,#efe8d6);--soft:light-dark(#6b6f5c,#b3b29c);--line:light-dark(#d8cfb8,#3a4634);--pine:light-dark(#3f4c33,#a9b78f);--red:light-dark(#8e1d1d,#d0564e);--chip:light-dark(#efe8d6,#2d3829)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.5 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.sc{font-family:"Cormorant SC",Georgia,serif;letter-spacing:.18em;font-weight:600}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(160deg,#cfc8ae,#aaa68a)}
+.bg svg{position:absolute;inset:0;width:100%;height:100%}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(20 28 18/.05),rgb(20 28 18/.18))}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bg::after{background:rgb(10 16 10/.5)}}
+:root[data-theme=dark] .bg::after{background:rgb(10 16 10/.5)}
+</style>
+<div class="bg" aria-hidden="true">
+ <svg id="tree" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+   <filter id="mb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16 6"/></filter>
+   <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+   <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0"/></filter>
+  </defs>
+  <g id="treeG" filter="url(#mb)" transform="rotate(-6 260 480)"><path d="M250 40 L500 900 L0 900 Z" fill="#3e5a2e"/></g>
+  <g id="streaks" filter="url(#soft)"></g>
+  <rect width="600" height="900" filter="url(#grain)" opacity=".18"/>
+ </svg>
+</div>
+<script>
+{
+  let s=7;const r=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const NS="http://www.w3.org/2000/svg",g=document.getElementById("treeG"),st=document.getElementById("streaks");
+  const greens=["#24381d","#2f4a26","#3e5c2e","#557040","#6d8250","#1d2e18"];let h="";
+  for(let k=0;k<340;k++){const y=40+r()*860,half=(y-40)/860*270,x=250+(r()*2-1)*half;
+    h+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(16+r()*34).toFixed(1)}" ry="${(5+r()*10).toFixed(1)}" fill="${greens[k%6]}" transform="rotate(${(r()*50-25).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}
+  for(let k=0;k<5;k++){const y=180+k*150+r()*40;h+=`<path d="M${70+k*10} ${y+60} Q250 ${y-30} ${440-k*8} ${y+40}" stroke="#8e2a22" stroke-width="${10+r()*6}" fill="none" stroke-linecap="round" opacity=".85"/>`}
+  for(let k=0;k<4;k++){const x=120+r()*260,y=240+r()*560;h+=`<ellipse cx="${x}" cy="${y}" rx="26" ry="14" fill="#8a2420"/>`}
+  for(let k=0;k<70;k++){const y=80+r()*800,half=(y-40)/860*250,x=250+(r()*2-1)*half;h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(3+r()*4).toFixed(1)}" fill="#fff4d8" opacity=".9"/>`}
+  g.innerHTML+=h;
+  let q="";for(let k=0;k<70;k++){const x=r()*600,y=r()*900,l=6+r()*16;q+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+l).toFixed(1)}" y2="${(y-l*.35).toFixed(1)}" stroke="#fff" stroke-width="${(1.5+r()*2).toFixed(1)}" stroke-linecap="round" opacity="${(.35+r()*.5).toFixed(2)}"/>`}
+  st.innerHTML=q;
+}
+</script>
+
+<style>
+.card{text-align:center;padding:clamp(26px,5vw,48px) 0 18px;position:relative}
+.bow{width:min(230px,58vw);height:auto;display:block;margin:0 auto -4px}
+.bow path{fill:none;stroke:light-dark(#8a1a1a,#d9544a);filter:drop-shadow(0 2px 4px rgb(0 0 0/.25));stroke-linecap:round;stroke-linejoin:round}
+.card .k{font-size:14px;color:#f6f1e4;margin:0;text-shadow:0 1px 6px rgb(0 0 0/.35)}
+.card h1{font:400 clamp(64px,14vw,116px)/1 "Pinyon Script",cursive;color:light-dark(#8a1a1a,#d9544a);margin:4px 0 2px;text-shadow:0 0 24px rgb(246 241 228/.25)}
+.card .y{font-size:14px;color:#f6f1e4;margin:0;text-shadow:0 1px 6px rgb(0 0 0/.35)}
+.me{margin-top:14px;background:none;border:0;color:#f6f1e4;text-shadow:0 1px 6px rgb(0 0 0/.4);font-size:16px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px;background:color-mix(in srgb,var(--paper) 86%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:22px;padding:6px 10px;margin:8px 0 0;box-shadow:0 6px 24px rgb(0 0 0/.15)}
+.tab{background:none;border:0;padding:8px 12px;min-height:44px;font:600 19px "Cormorant Garamond",serif;color:var(--soft);border-bottom:2px solid transparent}
+.tab[aria-pressed=true]{color:var(--red);border-bottom-color:var(--red)}
+.tab.shop{font-style:italic}
+</style>
+<header class="wrap card">
+ <svg class="bow" viewBox="0 0 240 120" aria-hidden="true">
+  <path stroke-width="5" d="M120 46 C92 20 40 6 30 26 C22 44 70 54 120 46 C170 54 218 44 210 26 C200 6 148 20 120 46"/>
+  <path stroke-width="5.5" d="M120 46 C112 70 92 96 70 116 M120 46 C130 72 150 98 176 114"/>
+  <path stroke-width="7" d="M114 44 q6 8 12 0"/>
+ </svg>
+ <p class="k sc">The family</p>
+ <h1>Christmas</h1>
+ <p class="y sc">Wishlists · 2026</p>
+ <button class="me" id="mepill" type="button">Choose who you are</button>
+ <nav class="tabs" id="tabs" aria-label="Lists"></nav>
+</header>
+
+<style>
+main{padding-bottom:60px}
+.status{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:18px 0 0;color:var(--soft);text-align:center}
+.status:empty{display:none}
+.note{text-align:center;color:#f6f1e4;font-style:italic;font-size:19px;margin:18px 0 0;text-shadow:0 1px 8px rgb(0 0 0/.5)}
+.sec{background:color-mix(in srgb,var(--paper) 93%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgb(0 0 0/.15)!important;border:1px solid var(--line);border-radius:18px;padding:22px clamp(16px,4vw,28px);margin-top:20px;box-shadow:0 1px 0 rgb(0 0 0/.04)}
+.sec h2{font:400 40px/1 "Pinyon Script",cursive;color:var(--red);margin:0 0 4px}
+.sec .sub{margin:0 0 14px;color:var(--soft);font-size:17px}
+.inline{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.inline input{flex:1 1 180px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px;min-height:46px;font-size:17px}
+.inline input.lk{flex:1 1 150px}
+.add{border:0;border-radius:10px;background:var(--pine);color:var(--paper);padding:10px 20px;min-height:46px;font-weight:700;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:99px;padding:6px 14px;min-height:40px;font-size:17px;font-weight:600;color:var(--soft)}
+.chip[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:var(--paper)}
+.chip.ro{cursor:default;background:var(--chip);color:var(--ink);border-color:transparent}
+.none{color:var(--soft);font-style:italic;margin:0}
+ul.w{list-style:none;margin:0;padding:0}
+.w li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px dashed var(--line)}
+.w li:first-child{border-top:0}
+.w .t{flex:1;font-size:19px;font-weight:600;overflow-wrap:anywhere}
+.w a{color:var(--red);font-size:16px;font-style:italic;white-space:nowrap}
+.w .by{display:block;font-size:15px;font-weight:500;font-style:italic;color:var(--red)}
+.w li.done .t>span:first-child{text-decoration:line-through;text-decoration-color:var(--red);opacity:.6}
+.tick{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--pine);background:transparent;display:grid;place-items:center;padding:0}
+.tick svg{width:16px;height:16px;opacity:0}
+.tick[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.tick[aria-pressed=true] svg{opacity:1}
+.tick:disabled{cursor:default}
+.x{flex:none;background:none;border:0;color:var(--soft);font-size:22px;width:40px;height:40px;border-radius:50%}
+.x:hover{color:var(--red)}
+.tick-wrap{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-7px}
+</style>
+<main class="wrap">
+ <div class="status" id="status">Loading the lists…</div>
+ <div id="view"></div>
+</main>
+
+<style>
+.overlay{position:fixed;inset:0;background:rgb(28 36 26/.7);display:grid;place-items:center;padding:16px;z-index:9}
+.overlay[hidden]{display:none}
+.dlg{background:var(--paper);border-radius:20px;padding:26px 22px;max-width:420px;width:100%;text-align:center;border:1px solid var(--line)}
+.dlg h2{font:400 48px/1 "Pinyon Script",cursive;color:var(--red);margin:0 0 6px}
+.dlg p{color:var(--soft);margin:0 0 16px}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.who button{border:1px solid var(--line);background:var(--bg);border-radius:12px;min-height:52px;font-size:20px;font-weight:600}
+.who button:hover{border-color:var(--red);color:var(--red)}
+</style>
+<div class="overlay" id="whoDlg" hidden role="dialog" aria-modal="true" aria-labelledby="whoT">
+ <div class="dlg">
+  <h2 id="whoT">Who's this?</h2>
+  <p>Pick your name so your own surprises stay hidden from you.</p>
+  <div class="who" id="whoList"></div>
+ </div>
+</div>
+
+<script>
+{
+const PEOPLE=["Mom","Dad","Novie","Adam","Jacob","Jeremy","Kayla"];
+const SUGG=["Clothes","Sports","Food","Spa","Beauty","Books","Wine","Coffee","Home","Garden","Tech","Fitness","Travel","Experiences","Jewellery","Music","Games","Toys"];
+let me=null,view=null,items=[],claims={},tags=[],busy=0;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"x";
+const status=t=>{$("#status").textContent=t||""};
+const check='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const canEdit=p=>p===me||(p==="Novie"&&me!=="Novie");
+const fixLink=l=>{l=l.trim();if(!l)return"";if(l.startsWith("http://"))l="https://"+l.slice(7);return l.startsWith("https://")?l:"https://"+l};
+const tmpId=()=>"tmp"+Date.now()+Math.random().toString(36).slice(2,6);
+
+/* Data lives in the family's Google Apps Script; this page talks to it over plain web requests */
+const API="https://script.google.com/macros/s/AKfycbyruwf1O54-4S3_BJTMEx8hMjYU6iAJwxFHVOq_JpvPsWTnjLPuPbygGaUjG4lZkEK0/exec";
+function call(fn,...args){
+  busy++;
+  const ok=d=>{busy--;if(d){items=d.items;claims=d.claims;tags=d.tags}status("");render()};
+  const bad=()=>{busy--;status("That didn't save. Check your signal and try again.");setTimeout(refresh,1500)};
+  fetch(API+"?a="+encodeURIComponent(fn)+"&p="+encodeURIComponent(JSON.stringify(args))+"&t="+Date.now(),{redirect:"follow"})
+    .then(r=>r.json()).then(j=>{if(j&&j.ok)ok(j.data);else bad()}).catch(bad);
+}
+function refresh(){if(me&&!busy)call("getAll",me)}
+
+function tabs(){
+  const n=Object.values(claims).filter(c=>c.by===me).length;
+  $("#tabs").innerHTML=PEOPLE.map(p=>`<button class="tab" data-v="${esc(p)}" aria-pressed="${view===p}">${esc(p===me?p+" (you)":p)}</button>`).join("")+
+   (me?`<button class="tab shop" data-v="shop" aria-pressed="${view==="shop"}">My shopping${n?" ("+n+")":""}</button>`:"");
+}
+
+function render(){
+  tabs();
+  $("#mepill").textContent=me?`You're ${me} · not you?`:"Choose who you are";
+  const v=$("#view");
+  if(!me||!view){v.innerHTML="";return}
+  if(view==="shop")return shop(v);
+  const p=view,edit=canEdit(p),own=p===me;
+  const mine=tags.filter(t=>t.person===p);
+  const sel=new Set(mine.map(t=>t.tag.toLowerCase()));
+  let h=own?`<p class="note">This is your list. You'll never see what anyone crosses off.</p>`
+           :`<p class="note">Tick what you're buying so nobody doubles up. ${p==="Novie"?"":esc(p)+" will never see this."}</p>`;
+  h+=`<section class="sec"><h2>${own?"Things I love":"Things "+esc(p)+" loves"}</h2>`;
+  if(edit){
+    const custom=mine.map(t=>t.tag).filter(t=>!SUGG.some(s=>s.toLowerCase()===t.toLowerCase()));
+    h+=`<p class="sub">Tap any that fit, or type your own.</p>
+     <form class="inline" id="tagForm"><input name="t" maxlength="30" placeholder="Type a category, e.g. Pottery" autocomplete="off"><button class="add">Add</button></form>
+     <div class="chips">${[...custom,...SUGG].map(t=>`<button class="chip" data-tag="${esc(t)}" aria-pressed="${sel.has(t.toLowerCase())}">${esc(t)}</button>`).join("")}</div>`;
+  }else h+=mine.length?`<div class="chips">${mine.map(t=>`<span class="chip ro">${esc(t.tag)}</span>`).join("")}</div>`:`<p class="none">No categories picked yet.</p>`;
+  h+=`</section>`;
+  const list=items.filter(i=>i.person===p).sort((a,b)=>(a.at||0)-(b.at||0));
+  h+=`<section class="sec"><h2>Specific wishes</h2>`;
+  if(edit)h+=`<p class="sub">Just a name is fine. Add a link if you have one.</p>
+     <form class="inline" id="itemForm"><input name="title" required maxlength="120" placeholder="e.g. Grey running shoes, size 8" autocomplete="off"><input class="lk" name="link" maxlength="500" placeholder="Link (optional)" autocomplete="off"><button class="add">Add</button></form>`;
+  if(!list.length)h+=`<p class="none">${edit?"Nothing yet. Add your first wish above.":"Nothing specific yet. The categories above are a good start."}</p>`;
+  else h+=`<ul class="w">${list.map(i=>{
+    const c=own?null:claims[i.id],mineC=c&&c.by===me;
+    const link=typeof i.link==="string"&&i.link.startsWith("https://")?`<a href="${esc(i.link)}" target="_blank" rel="noopener">view</a>`:"";
+    const tick=own?"":`<span class="tick-wrap"><button class="tick" data-claim="${esc(i.id)}" aria-pressed="${!!c}" ${c&&!mineC?"disabled":""} aria-label="${mineC?"Unmark":"I'm getting this"}">${check}</button></span>`;
+    const by=c?`<span class="by">${mineC?"You're getting this":esc(c.by)+" is getting this"}</span>`:"";
+    return `<li class="${c?"done":""}">${tick}<span class="t"><span>${esc(i.title)}</span>${by}</span>${link}${edit?`<button class="x" data-del="${esc(i.id)}" aria-label="Remove">×</button>`:""}</li>`}).join("")}</ul>`;
+  h+=`</section>`;
+  const focused=document.activeElement&&document.activeElement.name;
+  v.innerHTML=h;
+  if(focused)v.querySelector(`[name="${focused}"]`)?.focus();
+}
+
+function shop(v){
+  const mine=Object.entries(claims).filter(([,c])=>c.by===me).map(([id])=>items.find(x=>x.id===id)).filter(Boolean);
+  let h=`<p class="note">Everything you've said you'll get.</p><section class="sec"><h2>My shopping</h2>`;
+  if(!mine.length)h+=`<p class="none">Nothing yet. Open someone's list and tick a wish.</p>`;
+  else PEOPLE.forEach(p=>{const g=mine.filter(i=>i.person===p);if(!g.length)return;
+    h+=`<p class="sc" style="font-size:14px;color:var(--pine);margin:16px 0 4px">For ${esc(p)}</p><ul class="w">${g.map(i=>`<li class="done"><span class="tick-wrap"><button class="tick" data-claim="${esc(i.id)}" aria-pressed="true" aria-label="Unmark">${check}</button></span><span class="t">${esc(i.title)}</span>${typeof i.link==="string"&&i.link.startsWith("https://")?`<a href="${esc(i.link)}" target="_blank" rel="noopener">view</a>`:""}</li>`).join("")}</ul>`});
+  v.innerHTML=h+`</section>`;
+}
+
+function toggleTag(tag,force){
+  const p=view,id=p+"__"+slug(tag),has=tags.some(t=>t.id===id);
+  if(has&&force)return;
+  tags=has?tags.filter(t=>t.id!==id):[...tags,{id,person:p,tag,by:me}];render();
+  call("toggleTag",me,p,tag,!!force);
+}
+
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.v;render()});
+$("#view").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.tag){toggleTag(b.dataset.tag);return}
+  if(b.dataset.del){const id=b.dataset.del;items=items.filter(i=>i.id!==id);render();call("delItem",me,id);return}
+  if(b.dataset.claim){const id=b.dataset.claim,c=claims[id];
+    if(c&&c.by!==me)return;
+    if(c)delete claims[id];else claims[id]={by:me,at:Date.now()};
+    render();call("toggleClaim",me,id);}
+});
+$("#view").addEventListener("submit",e=>{
+  e.preventDefault();const f=e.target;
+  if(f.id==="tagForm"){const t=f.t.value.trim().replace(/\s+/g," ");f.reset();if(t)toggleTag(t.charAt(0).toUpperCase()+t.slice(1),true);return}
+  if(f.id==="itemForm"){const title=f.title.value.trim();if(!title)return;const link=fixLink(f.link.value);f.reset();
+    items=[...items,{id:tmpId(),person:view,title,link,by:me,at:Date.now()}];render();
+    call("addItem",me,view,title,link)}
+});
+
+function openWho(){
+  $("#whoList").innerHTML=PEOPLE.filter(p=>p!=="Novie").map(p=>`<button type="button" data-me="${esc(p)}">${esc(p)}</button>`).join("");
+  $("#whoDlg").hidden=false;$("#whoList button")?.focus();
+}
+$("#whoList").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  me=b.dataset.me;view=me;$("#whoDlg").hidden=true;
+  try{localStorage.setItem("wl-me",me)}catch(x){}
+  status("Loading the lists…");render();call("getAll",me);
+});
+$("#mepill").onclick=openWho;
+
+try{me=localStorage.getItem("wl-me")}catch(x){}
+if(me&&!PEOPLE.includes(me))me=null;
+view=me;render();
+if(me){status("Loading the lists…");call("getAll",me)}else{status("");openWho()}
+setInterval(()=>{if(!document.hidden)refresh()},20000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+}
+
+</script>
+</body>
+</html>
